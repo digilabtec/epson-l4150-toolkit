@@ -58,4 +58,3 @@ O patch muda 7 arquivos:
   `ColorDevice`/`color-supported` da impressora, os diálogos oferecerem as duas, ou opções
   no `./configure`.
 - Contar na resposta que o código foi escrito com ajuda de IA (decisão do dono).
-- Licença do repositório `digilabtec/epson-l4150-toolkit`.

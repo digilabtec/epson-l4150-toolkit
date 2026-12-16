@@ -102,6 +102,14 @@ A pasta [`upstream/`](upstream/) tem as páginas de teste propostas ao libcupsfi
 página padrão unificada (colorida), uma página para impressoras preto e branco e a correção do
 `bannertopdf` para linhas longas. Veja [`upstream/LEIA-ME.md`](upstream/LEIA-ME.md).
 
+## Licença
+
+[Apache License 2.0](LICENSE), a mesma do CUPS e do libcupsfilters.
+
+`reset_l4150.py` usa a biblioteca [reinkpy](https://codeberg.org/atufi/reinkpy), que é
+AGPL-3.0-or-later e não faz parte deste repositório (é instalada à parte, no `.venv`). Ao
+rodar o script junto com ela, vale também a AGPL da reinkpy.
+
 ## Aviso
 
 O reset zera só o contador em software. As almofadas continuam recebendo tinta.
