@@ -98,8 +98,9 @@ usa 2,4 GHz.
 
 ## Proposta para o OpenPrinting
 
-A pasta [`upstream/`](upstream/) tem uma página de teste estendida, genérica, para propor ao
-libcupsfilters, e o rascunho da issue. Veja [`upstream/LEIA-ME.md`](upstream/LEIA-ME.md).
+A pasta [`upstream/`](upstream/) tem as páginas de teste propostas ao libcupsfilters: a
+página padrão unificada (colorida), uma página para impressoras preto e branco e a correção do
+`bannertopdf` para linhas longas. Veja [`upstream/LEIA-ME.md`](upstream/LEIA-ME.md).
 
 ## Aviso
 
