@@ -1,0 +1,13 @@
+# Ambiente Python com reinkpy
+.venv/
+__pycache__/
+
+# Dados desta impressora: EEPROM, scans, histórico de limpezas
+backups/
+scans/
+limpezas.log
+
+# Gerados pelos scripts (contêm dados da impressora e da rede)
+/*.ps
+/*.pdf
+.sane/
