@@ -57,4 +57,4 @@ O patch muda 7 arquivos:
   Opções a discutir com o mantenedor: o `bannertopdf` escolher o modelo pelo
   `ColorDevice`/`color-supported` da impressora, os diálogos oferecerem as duas, ou opções
   no `./configure`.
-- Contar na resposta que o código foi escrito com ajuda de IA (decisão do dono).
+- Resposta publicada na issue, com o aviso de que o código foi escrito com ajuda de IA.
