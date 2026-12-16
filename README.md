@@ -5,7 +5,14 @@ de almofada, limpeza de cabeça, páginas de teste, scan com análise de qualida
 configuração do Wi-Fi e página de informações da impressora.
 
 Testado no CachyOS (base Arch), KDE Plasma, CUPS 2.4 e driver Epson ESC/P-R.
-Histórico da primeira sessão: [SESSAO_2026-12-15.md](SESSAO_2026-12-15.md).
+Histórico: [SESSAO_2026-12-15.md](SESSAO_2026-12-15.md) e [SESSAO_2026-12-16.md](SESSAO_2026-12-16.md).
+
+## Situação atual
+
+- Aguardando resposta na issue
+  [OpenPrinting/libcupsfilters#467](https://github.com/OpenPrinting/libcupsfilters/issues/467)
+  (página de teste estendida). As demais pendências estão no fim de
+  [SESSAO_2026-12-16.md](SESSAO_2026-12-16.md).
 
 ## Scripts
 
