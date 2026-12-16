@@ -1,48 +1,61 @@
-# Proposta de página de teste estendida para o OpenPrinting (libcupsfilters)
+# Proposta de páginas de teste para o OpenPrinting (libcupsfilters)
 
-## O que tem nesta pasta
+Issue: https://github.com/OpenPrinting/libcupsfilters/issues/467
 
-| Arquivo | Para quê |
+## Histórico
+
+1. **v1 (`v1-extended/`)**: página estendida separada, enviada na issue em 2026-12-16.
+2. **Resposta do mantenedor (Till Kamppeter)**: a página não pode trazer problema de
+   propriedade intelectual e deve ser gerada por um programa que a desenha (como no PR #460).
+   Ele prefere **juntar** com a página atual, incluindo as réguas, para ter uma página
+   universal. 20 KB a mais não é problema, e daria para escolher as páginas no `./configure`.
+3. **v2 (`v2-unified/`)**: caminho escolhido pelo dono.
+
+## v2: o que tem em `v2-unified/`
+
+| Arquivo | Conteúdo |
 |---|---|
-| `extended-testpage.ps` | Fonte da página, em PostScript, no padrão do upstream (licença Apache 2.0, sem marca, em inglês). |
-| `extended-testpage.pdf` | PDF gerado com `ps2pdf12 extended-testpage.ps extended-testpage.pdf`. |
-| `testprint-extended` | Arquivo banner que o CUPS imprime, apontando para o PDF acima. |
-| `preview-a4.png`, `preview-letter.png` | Prévias com as informações do CUPS preenchidas pelo `bannertopdf`, para anexar na issue. |
-| `ISSUE.md` | Rascunho da issue em inglês. |
+| `libcupsfilters-testpages.patch` | Patch completo sobre o master (`git apply`). |
+| `default-testpage.ps` / `.pdf` | Página padrão unificada: tudo da página atual (#460) e os padrões da v1. |
+| `mono-testpage.ps` / `.pdf` | Página nova para impressoras preto e branco (só DeviceGray). |
+| `testprint-mono` | Banner que aponta para a página PB. |
+| `before-a4.png` | Página atual do upstream, com réguas (antes). |
+| `color-a4.png`, `color-letter.png` | Página unificada, com réguas e a linha longa do driver. |
+| `mono-a4.png`, `mono-letter.png` | Página PB, idem. |
+| `REPLY.md` | Rascunho da resposta na issue (não enviado). |
 
-## Como enviar
+O patch muda 7 arquivos:
 
-1. Revise o `ISSUE.md` e ajuste o que quiser.
-2. Abra uma issue em https://github.com/OpenPrinting/libcupsfilters/issues/new com o
-   título da primeira linha do `ISSUE.md` e o resto do texto no corpo.
-3. Arraste `preview-a4.png` e `preview-letter.png` para o campo de texto, para anexar.
-4. Espere a resposta dos mantenedores. Se aceitarem, o pull request leva:
-   - `data/extended-testpage.ps` e `data/extended-testpage.pdf`;
-   - `data/testprint-extended`;
-   - as duas entradas no `Makefile.am`, junto de `default-testpage.*` e `testprint`.
+- `data/default-testpage.ps` e `.pdf`: página unificada. PDF de 11 KB para 22 KB.
+- `data/mono-testpage.ps` e `.pdf`, `data/testprint-mono`: página PB, PDF de 13 KB.
+- `Makefile.am`: instala os arquivos novos em `$(CUPS_DATADIR)/data`.
+- `cupsfilters/bannertopdf.c`: corrige as linhas de informação que passavam da borda
+  direita. Cada linha é medida (Courier = 0,6 em, glifo de fallback = 1 em) e, se passar
+  da área imprimível menos 6 pt, é comprimida na horizontal com o operador `Tz` do PDF
+  (mínimo de 40%). O número de linhas não muda.
 
-Pelo `gh` (GitHub CLI), depois de revisar:
+## Como foi testado
 
-```bash
-gh issue create -R OpenPrinting/libcupsfilters \
-  --title "Proposal: optional extended test page with print-quality diagnostics" \
-  --body-file <(tail -n +3 ISSUE.md)
-```
+- libcupsfilters do master (commit `92ebb09`) compilado com pdfio 1.6.7, em pasta
+  temporária (o sistema tem 1.6.6). `--disable-mutool`, porque o mutool não está instalado.
+- Renderização com o `bannertopdf` do master (`testfilters`), com réguas, em A4 e Letter,
+  usando o nome real do driver da L4150 (84 caracteres na linha "Make and Model"):
+  - antes da correção a linha terminaria em ~789 pt (calculado: 83,7 + 84 × 8,4), fora da página;
+  - depois termina em 579,7 pt (A4) e 588,5 pt (Letter), 6 pt antes da borda imprimível.
+- `make check`: 61 testes, 60 passam, 1 pulado (OCR). Igual antes e depois das mudanças.
+  O `test-bannertopdf-unicode.sh` lê o `data/default-testpage.pdf` do código-fonte
+  (conferido com `strace`), então ele testou a página unificada. A página PB não tem teste.
+- `make install DESTDIR=...`: os arquivos novos vão para `usr/share/cups/data`.
+- O patch aplica limpo num clone novo do master e gera PDFs idênticos.
+- `gs -sDEVICE=inkcov` na página PB: 0% de C, M e Y.
+- Impresso na L4150 (jobs 50 e 51).
+- **Não testado**: papel com margens grandes (0,5 pol ou mais) e impressora laser.
 
-O `gh` não anexa imagens. Adicione as prévias depois, pelo navegador.
+## Em aberto
 
-## Diferenças em relação à página instalada neste PC
-
-A página em `/usr/share/cups/data/l4150-testpage.pdf` (gerada por `../pagina_teste_cups.py`)
-continua sendo a da L4150, com título e margens de 0,55 pol. A versão desta pasta é genérica:
-- sem marca e em inglês;
-- margem esquerda e inferior de 55 pt, livres para as réguas do `bannertopdf` do upstream;
-- não usa a parte de baixo para a tabela numérica: no lugar há áreas sólidas grandes para
-  ver faixas (banding);
-- inclui degraus de cinza de 10%, como a página atual do upstream.
-
-## Observação
-
-Ao rodar o `bannertopdf` local direto, sem o CUPS, com `PageSize=Letter`, a página saiu com
-595 × 792 pt em vez de 612 × 792 pt. A página padrão do CUPS sai igual, então não é coisa
-deste modelo. Não investiguei se acontece também dentro do CUPS. Por isso deixei fora da issue.
+- Como escolher a página PB: hoje só o `testprint` é usado pelos diálogos de impressão.
+  Opções a discutir com o mantenedor: o `bannertopdf` escolher o modelo pelo
+  `ColorDevice`/`color-supported` da impressora, os diálogos oferecerem as duas, ou opções
+  no `./configure`.
+- Contar na resposta que o código foi escrito com ajuda de IA (decisão do dono).
+- Licença do repositório `digilabtec/epson-l4150-toolkit`.
