@@ -1,6 +1,6 @@
 # Roadmap
 
-Estado em 2026-12-16: Monitor L4150 0.2.0 publicado (`v0.2.0`, nível de tinta estimado), proposta de páginas de teste aguardando o
+Estado em 2026-12-16: Monitor L4150 0.3.0 publicado (`v0.3.0`, nível de tinta estimado e leitura por foto), proposta de páginas de teste aguardando o
 OpenPrinting, cadastro do AUR fechado temporariamente.
 
 Legenda: **[dono]** precisa de ação ou decisão do dono · **[externo]** depende de terceiros.
@@ -10,9 +10,9 @@ Legenda: **[dono]** precisa de ação ou decisão do dono · **[externo]** depen
 | # | Passo | Depende de | Aceite |
 |---|---|---|---|
 | 1.1 | **[dono]** Escolher o nome novo, sem marca registrada. "Epson", "EcoTank" e "L4150" são marcas da Seiko Epson. Opções: Ink Tank Monitor, TankJet Monitor, PrintHead Care. | — | nome registrado aqui |
-| 1.2 | Renomear programa, pacote, ícone, `.desktop`, pastas de dados (`~/.config`, `~/.local/share`) com migração dos dados antigos. Versão 0.3.0. No PKGBUILD novo: `replaces=('l4150-monitor')` e `conflicts=('l4150-monitor')`, para o pacman trocar o pacote instalado. No `.desktop`: uma só categoria principal (`Categories=Settings;HardwareSettings;Printing;Qt;`), apontado pelo `desktop-file-validate`. | 1.1 | `docs-assert` verde, selftest e pacotes testados em contêiner |
+| 1.2 | Renomear programa, pacote, ícone, `.desktop`, pastas de dados (`~/.config`, `~/.local/share`) com migração dos dados antigos. Versão 0.4.0. No PKGBUILD novo: `replaces=('l4150-monitor')` e `conflicts=('l4150-monitor')`, para o pacman trocar o pacote instalado. No `.desktop`: uma só categoria principal (`Categories=Settings;HardwareSettings;Printing;Qt;`), apontado pelo `desktop-file-validate`. | 1.1 | `docs-assert` verde, selftest e pacotes testados em contêiner |
 | 1.3 | Release no GitHub com o `.deb` e o pacote do Arch. | 1.2 | arquivos baixados do release e instalados em contêiner limpo |
-| 1.4 | ~~Instalar o pacote neste PC.~~ Feito em 2026-12-16: `l4150-monitor 0.2.0-1` compilado com `makepkg` e instalado com `pacman -U`; reinkpy no ambiente do programa (`~/.local/share/l4150-monitor/venv`). Após a troca de nome, o pacote novo substitui este. | 1.3 | — |
+| 1.4 | ~~Instalar o pacote neste PC.~~ Feito em 2026-12-16: `l4150-monitor 0.3.0-1` compilado com `makepkg` e instalado com `pacman -U`; reinkpy no ambiente do programa (`~/.local/share/l4150-monitor/venv`). Após a troca de nome, o pacote novo substitui este. | 1.3 | — |
 | 1.5 | **[dono][externo]** Criar conta no AUR quando o cadastro reabrir (aviso em aur-general e archlinux.org/news). Chave SSH: a mesma do GitHub. | AUR | `ssh aur@aur.archlinux.org` responde com o usuário |
 | 1.6 | Publicar no AUR: `.SRCINFO`, `namcap`, push. | 1.2, 1.5 | pacote visível no AUR e instalável com `yay`/`paru` |
 | 1.7 | Suporte a outras Epson: perfil por modelo (L3150, L3250, ET-2700…), detectar pelo ID IEEE 1284 e pelo SNMP. | 1.2 | ao menos um segundo modelo testado por um usuário |
@@ -40,7 +40,8 @@ backup obrigatório, aviso claro). A descrição nas lojas diz que ele não subs
 | 3.2 | ~~Estimativa de tinta.~~ Feito na 0.2.0: nível informado pelo usuário, desconto por páginas (7.500 P&B / 6.000 cor, folheto Epson) e limpezas, autocalibração e aviso abaixo de 20%. Pendente: medir o gasto real de uma limpeza (hoje 1% por tanque, valor inicial). | — |
 | 3.3 | Regra udev para `/dev/usb/lp*` da Epson no pacote, para o status pelo USB funcionar sem o grupo `lp`. | status pelo USB num usuário fora do grupo `lp` |
 | 3.4 | Tradução para inglês (necessária para AUR/Flathub fora do Brasil). | interface em inglês com `LANG=en_US` |
-| 3.5 | Testes automáticos versionados (o roteiro da janela usado em 2026-12-16 ficou em `/tmp`). | `monitor/tests/` rodando sem impressora (simulada) |
+| 3.5 | Testes automáticos versionados. Parcial: `monitor/tests/test_ink.py` (estimativa e foto, 6 testes). Falta levar o roteiro da janela (29 verificações, hoje em `/tmp`) para `monitor/tests/`. | roteiro da janela no repositório |
+| 3.6 | **[dono]** Testar a leitura por foto com uma foto real dos tanques e ajustar o algoritmo se precisar. | erro de até ~5 pontos contra a leitura a olho |
 
 ## 4. Impressora
 
