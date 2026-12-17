@@ -1,0 +1,60 @@
+# Roadmap
+
+Estado em 2026-12-16: Monitor L4150 0.1.1 publicado (`v0.1.1`), proposta de páginas de teste aguardando o
+OpenPrinting, cadastro do AUR fechado temporariamente.
+
+Legenda: **[dono]** precisa de ação ou decisão do dono · **[externo]** depende de terceiros.
+
+## 1. Distribuição do programa
+
+| # | Passo | Depende de | Aceite |
+|---|---|---|---|
+| 1.1 | **[dono]** Escolher o nome novo, sem marca registrada. "Epson", "EcoTank" e "L4150" são marcas da Seiko Epson. Opções: Ink Tank Monitor, TankJet Monitor, PrintHead Care. | — | nome registrado aqui |
+| 1.2 | Renomear programa, pacote, ícone, `.desktop`, pastas de dados (`~/.config`, `~/.local/share`) com migração dos dados antigos. Versão 0.2.0. | 1.1 | `docs-assert` verde, selftest e pacotes testados em contêiner |
+| 1.3 | Release no GitHub com o `.deb` e o pacote do Arch. | 1.2 | arquivos baixados do release e instalados em contêiner limpo |
+| 1.4 | Instalar o pacote neste PC (`pacman -U`) no lugar da execução pelo código-fonte. | 1.3 | `l4150-monitor` (ou o nome novo) no menu de aplicativos |
+| 1.5 | **[dono][externo]** Criar conta no AUR quando o cadastro reabrir (aviso em aur-general e archlinux.org/news). Chave SSH: a mesma do GitHub. | AUR | `ssh aur@aur.archlinux.org` responde com o usuário |
+| 1.6 | Publicar no AUR: `.SRCINFO`, `namcap`, push. | 1.2, 1.5 | pacote visível no AUR e instalável com `yay`/`paru` |
+| 1.7 | Suporte a outras Epson: perfil por modelo (L3150, L3250, ET-2700…), detectar pelo ID IEEE 1284 e pelo SNMP. | 1.2 | ao menos um segundo modelo testado por um usuário |
+| 1.8 | Flathub: manifesto, acesso ao USB justificado, metainfo, capturas. | 1.2, 1.7 | submissão aceita |
+| 1.9 | Debian/Ubuntu oficiais. | 1.7, mantenedor voluntário | pacote no Debian |
+| 1.10 | (opcional) Avisar o autor do `escp-utility` e oferecer o que ele não tem (status pela rede, proteção do USB, Wi-Fi). | — | contato feito |
+
+Regras: o reset da almofada continua como complemento opcional (reinkpy instalada à parte, processo separado,
+backup obrigatório, aviso claro). A descrição nas lojas diz que ele não substitui a limpeza ou troca das almofadas.
+
+## 2. Páginas de teste (OpenPrinting/libcupsfilters#467)
+
+| # | Passo | Depende de | Aceite |
+|---|---|---|---|
+| 2.1 | **[externo]** Resposta do mantenedor: como escolher a página PB e se a correção do `bannertopdf` vai no mesmo PR. | — | comentário na issue |
+| 2.2 | Fork, aplicar `upstream/v2-unified/libcupsfilters-testpages.patch` no master atual, commits em inglês, `make check`, PR. O código em `/tmp/libcupsfilters` some no reboot; recompilar com pdfio ≥ 1.6.7 e `--disable-mutool`. | 2.1 | PR aberto e CI verde |
+| 2.3 | Teste da página PB (o `make check` não cobre). | 2.2 | teste novo no PR |
+| 2.4 | Manter o repositório público enquanto a issue/PR estiver aberta (as prévias vêm dele). | — | — |
+
+## 3. Monitor L4150: funções
+
+| # | Passo | Aceite |
+|---|---|---|
+| 3.1 | **[dono]** Testar na impressora real o que hoje só foi simulado: limpeza guiada, alinhamento, reset da almofada, Wi-Fi, Wi-Fi Direct, limpeza das guias, página de teste do sistema, scan pelo botão. | cada função executada uma vez sem erro |
+| 3.2 | Estimativa de tinta pelas páginas desde a recarga, com o rendimento das garrafas confirmado no site da Epson e aviso de estimativa. | aviso visível; valores com fonte |
+| 3.3 | Regra udev para `/dev/usb/lp*` da Epson no pacote, para o status pelo USB funcionar sem o grupo `lp`. | status pelo USB num usuário fora do grupo `lp` |
+| 3.4 | Tradução para inglês (necessária para AUR/Flathub fora do Brasil). | interface em inglês com `LANG=en_US` |
+| 3.5 | Testes automáticos versionados (o roteiro da janela usado em 2026-12-16 ficou em `/tmp`). | `monitor/tests/` rodando sem impressora (simulada) |
+
+## 4. Impressora
+
+| # | Passo | Aceite |
+|---|---|---|
+| 4.1 | **[dono]** Limpar o rolo de coleta e a base por onde o papel passa (deslocamento de 28 mm numa folha colorida). | página colorida sem deslocamento |
+| 4.2 | Alinhamento da cabeça (faixas claras de ~8 mm no preto). | scan sem o padrão de 8 mm |
+| 4.3 | Escanear uma referência de preto (laser ou revista) junto com a folha de teste. | densidade do scanner calibrada |
+| 4.4 | **[dono]** Tanque externo de descarte ou troca das almofadas. | — |
+
+## 5. Estação
+
+| # | Passo | Aceite |
+|---|---|---|
+| 5.1 | Passar para o cofre (`with-cred`) os tokens em texto puro do `~/.kiro/settings/mcp.json` (obsidian, supermemory, atlassian) e apagar `/mnt/Projetos/credential.env`. | nenhum token em texto puro |
+| 5.2 | `gh`: a conta ativa é `digilabtec`; voltar com `gh auth switch -u andreprado-egsys` para os projetos do trabalho. | — |
+| 5.3 | (opcional) Desativar o Wi-Fi Direct da impressora e o Wi-Fi do PC (`nmcli radio wifi off`). | — |
