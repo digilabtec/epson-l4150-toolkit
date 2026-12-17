@@ -102,6 +102,12 @@ A pasta [`upstream/`](upstream/) tem as páginas de teste propostas ao libcupsfi
 página padrão unificada (colorida), uma página para impressoras preto e branco e a correção do
 `bannertopdf` para linhas longas. Veja [`upstream/LEIA-ME.md`](upstream/LEIA-ME.md).
 
+## Programa gráfico: Monitor L4150
+
+A pasta [`monitor/`](monitor/) tem um programa com janela (PySide6) que reúne todas as funções
+de manutenção e monitoramento, como o monitor de status e a aba de manutenção do driver no
+Windows, com pacotes para Arch e Debian/Ubuntu. Veja [`monitor/README.md`](monitor/README.md).
+
 ## Licença
 
 [Apache License 2.0](LICENSE), a mesma do CUPS e do libcupsfilters.
