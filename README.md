@@ -13,7 +13,7 @@ Histórico: [SESSAO_2026-12-15.md](SESSAO_2026-12-15.md), [SESSAO_2026-12-16.md]
 - **Monitor L4150 0.1.1** (programa com janela, em `monitor/`) publicado, com pacotes para Arch e Debian/Ubuntu.
 - Aguardando resposta na issue
   [OpenPrinting/libcupsfilters#467](https://github.com/OpenPrinting/libcupsfilters/issues/467)
-  (página de teste unificada e página PB). Pendências no fim de [SESSAO_2026-12-16b.md](SESSAO_2026-12-16b.md).
+  (página de teste unificada e página PB). Próximos passos em [ROADMAP.md](ROADMAP.md).
 
 ## Fluxo de trabalho (skills)
 
