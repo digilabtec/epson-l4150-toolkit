@@ -5,6 +5,15 @@ OpenPrinting, cadastro do AUR fechado temporariamente.
 
 Legenda: **[dono]** precisa de ação ou decisão do dono · **[externo]** depende de terceiros.
 
+## Próxima sessão (por ordem)
+
+1. **[dono]** Mandar uma foto real dos tanques (de frente, luz uniforme) para validar a leitura por foto (3.6).
+2. **[dono]** Informar os níveis atuais pela primeira vez (pela foto ou a olho), para a estimativa começar a contar.
+3. Conferir a issue OpenPrinting/libcupsfilters#467; se o mantenedor respondeu, seguir para o PR (2.2).
+4. **[dono]** Escolher o nome novo (1.1) e fazer a renomeação para 0.4.0 (1.2), depois o release no GitHub (1.3).
+5. Levar o roteiro de teste da janela para `monitor/tests/` (3.5).
+6. Ver se o cadastro do AUR reabriu (1.5).
+
 ## 1. Distribuição do programa
 
 | # | Passo | Depende de | Aceite |
