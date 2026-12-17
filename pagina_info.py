@@ -8,7 +8,7 @@ resets, gera pagina_info.ps e imprime na fila escolhida (padrão: L4150-WiFi).
 Uso:
   ./pagina_info.py                 # gera e imprime em L4150-WiFi
   ./pagina_info.py --fila L4150-Series
-  ./pagina_info.py --host 192.168.0.50   # endereço da impressora, se a busca falhar
+  ./pagina_info.py --host 192.0.2.50     # endereço da impressora, se a busca falhar
   ./pagina_info.py --no-print      # só gera o .ps
 """
 import html

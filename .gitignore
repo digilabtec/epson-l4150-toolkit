@@ -11,3 +11,6 @@ limpezas.log
 /*.ps
 /*.pdf
 .sane/
+
+# Local list of personal patterns used by scripts/docs-assert
+.privacy-patterns

@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""Checks that the docs match the code and that nothing personal is versioned.
+
+Usage: scripts/docs-assert [--secrets] [--no-selftest]
+Prints "docs-assert: VERDE" or one line per problem (exit 1).
+
+Personal patterns (serial number, home network, MAC addresses...) are read from
+.privacy-patterns, one regex per line. That file is git-ignored on purpose: the
+checker must not publish the data it looks for.
+"""
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+MON = ROOT / "monitor"
+problems = []
+
+
+def tracked():
+    out = subprocess.run(["git", "-C", str(ROOT), "ls-files"], capture_output=True, text=True).stdout
+    return [ROOT / p for p in out.splitlines() if (ROOT / p).is_file()]
+
+
+def text_files(files):
+    for f in files:
+        if f.suffix.lower() in (".png", ".pdf", ".jpg", ".zst", ".deb"):
+            continue
+        try:
+            yield f, f.read_text(encoding="utf-8")
+        except (UnicodeDecodeError, OSError):
+            continue
+
+
+files = tracked()
+
+# 1. one version everywhere
+init = re.search(r'__version__ = "([^"]+)"', (MON / "src/l4150_monitor/__init__.py").read_text()).group(1)
+versions = {
+    "pyproject.toml": re.search(r'^version = "([^"]+)"', (MON / "pyproject.toml").read_text(), re.M).group(1),
+    "PKGBUILD": re.search(r"^pkgver=(\S+)", (MON / "packaging/arch/PKGBUILD").read_text(), re.M).group(1),
+}
+m = re.search(r"l4150-monitor_([\d.]+)-1_all\.deb", (MON / "README.md").read_text())
+versions["monitor/README.md"] = m.group(1) if m else "ausente"
+for where, v in versions.items():
+    if v != init:
+        problems.append(f"versão: __init__ {init} ≠ {where} {v}")
+
+# 2. every root script and every monitor tab is documented
+readme = (ROOT / "README.md").read_text()
+for script in sorted(ROOT.glob("*.py")):
+    if f"`{script.name}`" not in readme:
+        problems.append(f"README.md: script {script.name} não aparece na tabela")
+mreadme = (MON / "README.md").read_text()
+tabs = re.findall(r'\(self\.\w+, "([^"]+)"\)', (MON / "src/l4150_monitor/ui/main_window.py").read_text())
+for tab in tabs:
+    if f"| {tab} |" not in mreadme:
+        problems.append(f"monitor/README.md: aba {tab} não está na tabela")
+
+# 3. personal data
+generic = [(r"\b(?:[0-9A-F]{2}:){5}[0-9A-F]{2}\b", "endereço MAC"),
+           (r"\b192\.168\.(?!223\.)\d{1,3}\.\d{1,3}\b", "IP da rede local"),
+           (r"\bck_[A-Za-z0-9]{12,}", "chave do Composio"),
+           (r"[\w.+-]+@egsys\.com\.br", "e-mail do trabalho")]
+local = ROOT / ".privacy-patterns"
+custom = [(l.strip(), "padrão de .privacy-patterns") for l in local.read_text().splitlines()
+          if l.strip() and not l.startswith("#")] if local.exists() else []
+if not local.exists():
+    problems.append(".privacy-patterns ausente: só os padrões genéricos foram checados")
+for f, text in text_files(files):
+    if f.name == "docs-assert":
+        continue
+    for rx, what in generic + custom:
+        for mm in re.finditer(rx, text):
+            line = text.count("\n", 0, mm.start()) + 1
+            problems.append(f"{f.relative_to(ROOT)}:{line}: {what}")
+
+# 4. code compiles, the app starts
+py = [str(f) for f in files if f.suffix == ".py"]
+r = subprocess.run([sys.executable, "-m", "py_compile", *py], capture_output=True, text=True)
+if r.returncode:
+    problems.append("py_compile: " + (r.stderr.strip().splitlines() or ["falhou"])[-1])
+subprocess.run(["find", str(ROOT), "-name", "__pycache__", "-path", "*monitor*", "-prune", "-exec", "rm", "-rf", "{}", "+"])
+if "--no-selftest" not in sys.argv:
+    r = subprocess.run([sys.executable, "-m", "l4150_monitor", "--selftest"], cwd=MON / "src",
+                       capture_output=True, text=True, env={"QT_QPA_PLATFORM": "offscreen", "PATH": "/usr/bin:/bin",
+                                                            "HOME": str(Path.home())}, timeout=120)
+    if "selftest ok" not in r.stdout:
+        problems.append("selftest do Monitor L4150 falhou: " + (r.stderr.strip().splitlines() or [""])[-1])
+    subprocess.run(["find", str(MON), "-name", "__pycache__", "-prune", "-exec", "rm", "-rf", "{}", "+"])
+
+# 5. secrets
+if "--secrets" in sys.argv:
+    if shutil.which("gitleaks"):
+        r = subprocess.run(["gitleaks", "git", "--redact", "--no-banner", "--log-level", "error", str(ROOT)],
+                           capture_output=True, text=True)
+        if r.returncode:
+            problems.append("gitleaks: achados no histórico (rode gitleaks git --redact)")
+    else:
+        problems.append("gitleaks não instalado")
+
+if problems:
+    print("\n".join(problems))
+    sys.exit(1)
+print(f"docs-assert: VERDE ({len(files)} arquivos versionados, versão {init})")
