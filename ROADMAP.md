@@ -10,9 +10,9 @@ Legenda: **[dono]** precisa de ação ou decisão do dono · **[externo]** depen
 | # | Passo | Depende de | Aceite |
 |---|---|---|---|
 | 1.1 | **[dono]** Escolher o nome novo, sem marca registrada. "Epson", "EcoTank" e "L4150" são marcas da Seiko Epson. Opções: Ink Tank Monitor, TankJet Monitor, PrintHead Care. | — | nome registrado aqui |
-| 1.2 | Renomear programa, pacote, ícone, `.desktop`, pastas de dados (`~/.config`, `~/.local/share`) com migração dos dados antigos. Versão 0.2.0. | 1.1 | `docs-assert` verde, selftest e pacotes testados em contêiner |
+| 1.2 | Renomear programa, pacote, ícone, `.desktop`, pastas de dados (`~/.config`, `~/.local/share`) com migração dos dados antigos. Versão 0.2.0. No PKGBUILD novo: `replaces=('l4150-monitor')` e `conflicts=('l4150-monitor')`, para o pacman trocar o pacote instalado. No `.desktop`: uma só categoria principal (`Categories=Settings;HardwareSettings;Printing;Qt;`), apontado pelo `desktop-file-validate`. | 1.1 | `docs-assert` verde, selftest e pacotes testados em contêiner |
 | 1.3 | Release no GitHub com o `.deb` e o pacote do Arch. | 1.2 | arquivos baixados do release e instalados em contêiner limpo |
-| 1.4 | Instalar o pacote neste PC (`pacman -U`) no lugar da execução pelo código-fonte. | 1.3 | `l4150-monitor` (ou o nome novo) no menu de aplicativos |
+| 1.4 | ~~Instalar o pacote neste PC.~~ Feito em 2026-12-16: `l4150-monitor 0.1.1-2` compilado com `makepkg` e instalado com `pacman -U`; reinkpy no ambiente do programa (`~/.local/share/l4150-monitor/venv`). Após a troca de nome, o pacote novo substitui este. | 1.3 | — |
 | 1.5 | **[dono][externo]** Criar conta no AUR quando o cadastro reabrir (aviso em aur-general e archlinux.org/news). Chave SSH: a mesma do GitHub. | AUR | `ssh aur@aur.archlinux.org` responde com o usuário |
 | 1.6 | Publicar no AUR: `.SRCINFO`, `namcap`, push. | 1.2, 1.5 | pacote visível no AUR e instalável com `yay`/`paru` |
 | 1.7 | Suporte a outras Epson: perfil por modelo (L3150, L3250, ET-2700…), detectar pelo ID IEEE 1284 e pelo SNMP. | 1.2 | ao menos um segundo modelo testado por um usuário |
