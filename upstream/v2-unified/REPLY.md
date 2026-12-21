@@ -14,9 +14,9 @@ Previews, rendered with master's `bannertopdf` (rulers included), with that long
 
 | Current (#460) | Universal | Monochrome |
 |---|---|---|
-| <img width="260" src="https://raw.githubusercontent.com/digilabtec/epson-l4150-toolkit/aa1667f/upstream/v2-unified/before-a4.png"> | <img width="260" src="https://raw.githubusercontent.com/digilabtec/epson-l4150-toolkit/aa1667f/upstream/v2-unified/color-a4.png"> | <img width="260" src="https://raw.githubusercontent.com/digilabtec/epson-l4150-toolkit/aa1667f/upstream/v2-unified/mono-a4.png"> |
+| <img width="260" src="https://raw.githubusercontent.com/digilabtec/epson-l4150-toolkit/5e186d1/upstream/v2-unified/before-a4.png"> | <img width="260" src="https://raw.githubusercontent.com/digilabtec/epson-l4150-toolkit/5e186d1/upstream/v2-unified/color-a4.png"> | <img width="260" src="https://raw.githubusercontent.com/digilabtec/epson-l4150-toolkit/5e186d1/upstream/v2-unified/mono-a4.png"> |
 
-Letter: [universal](https://raw.githubusercontent.com/digilabtec/epson-l4150-toolkit/aa1667f/upstream/v2-unified/color-letter.png), [monochrome](https://raw.githubusercontent.com/digilabtec/epson-l4150-toolkit/aa1667f/upstream/v2-unified/mono-letter.png). Patch against `92ebb09`: [libcupsfilters-testpages.patch](https://github.com/digilabtec/epson-l4150-toolkit/blob/aa1667f/upstream/v2-unified/libcupsfilters-testpages.patch).
+Letter: [universal](https://raw.githubusercontent.com/digilabtec/epson-l4150-toolkit/5e186d1/upstream/v2-unified/color-letter.png), [monochrome](https://raw.githubusercontent.com/digilabtec/epson-l4150-toolkit/5e186d1/upstream/v2-unified/mono-letter.png). Patch against `92ebb09`: [libcupsfilters-testpages.patch](https://github.com/digilabtec/epson-l4150-toolkit/blob/5e186d1/upstream/v2-unified/libcupsfilters-testpages.patch).
 
 Tested: `make check` 60 pass / 1 skip, same as before the change (`test-bannertopdf-unicode` reads the new `data/default-testpage.pdf`); `make install` puts the new files in `$(CUPS_DATADIR)/data`; printed both pages on an Epson L4150. Not tested: large margins (0.5 in or more) and a laser printer. There is no test for the monochrome template yet.
 

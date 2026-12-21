@@ -9,7 +9,16 @@ Issue: https://github.com/OpenPrinting/libcupsfilters/issues/467
    propriedade intelectual e deve ser gerada por um programa que a desenha (como no PR #460).
    Ele prefere **juntar** com a página atual, incluindo as réguas, para ter uma página
    universal. 20 KB a mais não é problema, e daria para escolher as páginas no `./configure`.
-3. **v2 (`v2-unified/`)**: caminho escolhido pelo dono.
+3. **v2 (`v2-unified/`)**: caminho escolhido pelo dono, publicado na issue em 2026-12-16.
+4. **Decisão do mantenedor (2026-12-17)**: enviar sempre a página colorida (os filtros e o
+   firmware fazem a conversão para cinza); a página PB fica instalada só para testes
+   avançados; a correção do `bannertopdf` e as páginas novas vão em **dois PRs separados**.
+5. **PRs abertos em 2026-12-21** (em inglês, `Signed-off-by` e `Assisted-by`, aviso de uso de IA):
+   - [#543](https://github.com/OpenPrinting/libcupsfilters/pull/543): correção do `bannertopdf`
+     (linhas largas com `Tz`) e `test-bannertopdf-long-line.sh`, que falha sem a correção.
+   - [#544](https://github.com/OpenPrinting/libcupsfilters/pull/544): página colorida estendida,
+     página PB e `test-bannertopdf-testpages.sh`.
+   Os PRs saem do fork `digilabtec/libcupsfilters` (ramos `fix-bannertopdf` e `new-test-pages`).
 
 ## v2: o que tem em `v2-unified/`
 
@@ -22,7 +31,7 @@ Issue: https://github.com/OpenPrinting/libcupsfilters/issues/467
 | `before-a4.png` | Página atual do upstream, com réguas (antes). |
 | `color-a4.png`, `color-letter.png` | Página unificada, com réguas e a linha longa do driver. |
 | `mono-a4.png`, `mono-letter.png` | Página PB, idem. |
-| `REPLY.md` | Rascunho da resposta na issue (não enviado). |
+| `REPLY.md` | Texto da resposta publicada na issue em 2026-12-16. |
 
 O patch muda 7 arquivos:
 
@@ -42,9 +51,14 @@ O patch muda 7 arquivos:
   usando o nome real do driver da L4150 (84 caracteres na linha "Make and Model"):
   - antes da correção a linha terminaria em ~789 pt (calculado: 83,7 + 84 × 8,4), fora da página;
   - depois termina em 579,7 pt (A4) e 588,5 pt (Letter), 6 pt antes da borda imprimível.
-- `make check`: 61 testes, 60 passam, 1 pulado (OCR). Igual antes e depois das mudanças.
-  O `test-bannertopdf-unicode.sh` lê o `data/default-testpage.pdf` do código-fonte
-  (conferido com `strace`), então ele testou a página unificada. A página PB não tem teste.
+- `make check` no master de 2026-12-21 (`c08aae1`) mais cada PR, com `mutool` e pdfio 1.7.0 (prefixo local):
+  81 testes, 79 passam, 1 pulado e 1 falha, em cada ramo. A falha é `test-ghostscript-adobe-reader-ps.sh`,
+  que também falha no master sem as mudanças (Ghostscript do sistema).
+- `test-bannertopdf-long-line.sh` falha sem a correção do `bannertopdf.c` e passa com ela (medido nos dois estados).
+- `test-bannertopdf-testpages.sh`: as duas páginas passam pelo `bannertopdf` e dão 1 página; o template PB tem
+  C = M = Y = 0 e o colorido usa os três. O banner inteiro **não** é sem cor: o `bannertopdf` desenha o texto e as
+  réguas em preto RGB (`0 0 0 rg`). Isso foi dito ao mantenedor e não foi alterado.
+- Os PDFs versionados renderizam igual ao que o `ps2pdf12` gera dos `.ps`.
 - `make install DESTDIR=...`: os arquivos novos vão para `usr/share/cups/data`.
 - O patch aplica limpo num clone novo do master e gera PDFs idênticos.
 - `gs -sDEVICE=inkcov` na página PB: 0% de C, M e Y.
@@ -53,8 +67,8 @@ O patch muda 7 arquivos:
 
 ## Em aberto
 
-- Como escolher a página PB: hoje só o `testprint` é usado pelos diálogos de impressão.
-  Opções a discutir com o mantenedor: o `bannertopdf` escolher o modelo pelo
-  `ColorDevice`/`color-supported` da impressora, os diálogos oferecerem as duas, ou opções
-  no `./configure`.
-- Resposta publicada na issue, com o aviso de que o código foi escrito com ajuda de IA.
+- Revisão dos PRs #543 e #544: sem resposta do mantenedor em 2026-12-21. O contribuidor do PR #460
+  (Dhirenderchoudhary) disse na issue que revisa os PRs em breve.
+- Pergunta feita ao mantenedor: trocar o preto RGB do `bannertopdf` por `0 g` (cinza) para o banner PB sair
+  sem tinta colorida em todo driver. Não foi feito, para não aumentar o escopo.
+- Responder em inglês ao que for pedido, mantendo o autor `Andre A. Prado`.

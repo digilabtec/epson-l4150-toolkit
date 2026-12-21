@@ -1,6 +1,6 @@
 # Roadmap
 
-Estado em 2026-12-16: Monitor L4150 0.3.1 publicado (`v0.3.1`, nível de tinta estimado e leitura por foto validada em fotos reais), proposta de páginas de teste aguardando o
+Estado em 2026-12-21: Monitor L4150 0.3.2 (peso da tinta pela cobertura das páginas que o programa imprime; leitura por foto validada em fotos reais), proposta de páginas de teste aguardando o
 OpenPrinting, cadastro do AUR fechado temporariamente.
 
 Legenda: **[dono]** precisa de ação ou decisão do dono · **[externo]** depende de terceiros.
@@ -9,7 +9,7 @@ Legenda: **[dono]** precisa de ação ou decisão do dono · **[externo]** depen
 
 1. ~~Foto real dos tanques.~~ Recebida em 2026-12-21 e validada (ver 3.6).
 2. **[dono]** Informar os níveis atuais pela primeira vez: Status → Informar níveis → Ler de uma foto. **[dono]** Dizer qual é a "linha inferior" da janela: a barra mais baixa ou o triângulo ▼ (muda o 0% em cerca de 6 pontos).
-3. Conferir a issue OpenPrinting/libcupsfilters#467; se o mantenedor respondeu, seguir para o PR (2.2).
+3. Acompanhar os PRs OpenPrinting/libcupsfilters#543 (correção do `bannertopdf`) e #544 (páginas de teste); responder ao que o mantenedor pedir, em inglês.
 4. **[dono]** Escolher o nome novo (1.1) e fazer a renomeação para 0.4.0 (1.2), depois o release no GitHub (1.3).
 5. Levar o roteiro de teste da janela para `monitor/tests/` (3.5).
 6. Ver se o cadastro do AUR reabriu (1.5).
@@ -36,8 +36,8 @@ backup obrigatório, aviso claro). A descrição nas lojas diz que ele não subs
 
 | # | Passo | Depende de | Aceite |
 |---|---|---|---|
-| 2.1 | **[externo]** Resposta do mantenedor: como escolher a página PB e se a correção do `bannertopdf` vai no mesmo PR. | — | comentário na issue |
-| 2.2 | Fork, aplicar `upstream/v2-unified/libcupsfilters-testpages.patch` no master atual, commits em inglês, `make check`, PR. O código em `/tmp/libcupsfilters` some no reboot; recompilar com pdfio ≥ 1.6.7 e `--disable-mutool`. | 2.1 | PR aberto e CI verde |
+| 2.1 | ~~Resposta do mantenedor.~~ Feito em 2026-12-21: enviar sempre a página colorida (a PB fica instalada para testes avançados, sem seleção automática) e dois PRs separados. | — | comentário na issue |
+| 2.2 | ~~Fork, patch no master, commits em inglês, `make check`, PR.~~ Feito em 2026-12-21: #543 (`bannertopdf`, com teste que falha sem a correção) e #544 (página colorida estendida, página PB e teste). `make check`: 79 de 81 passam, 1 ignorado e 1 falha que também falha no master sem a mudança (`test-ghostscript-adobe-reader-ps.sh`). Pendente: revisão do mantenedor. | — | PRs mesclados |
 | 2.3 | Teste da página PB (o `make check` não cobre). | 2.2 | teste novo no PR |
 | 2.4 | Manter o repositório público enquanto a issue/PR estiver aberta (as prévias vêm dele). | — | — |
 
@@ -51,6 +51,8 @@ backup obrigatório, aviso claro). A descrição nas lojas diz que ele não subs
 | 3.4 | Tradução para inglês (necessária para AUR/Flathub fora do Brasil). | interface em inglês com `LANG=en_US` |
 | 3.5 | Testes automáticos versionados. Parcial: `monitor/tests/` tem 11 testes (estimativa, leitura por foto, tela da foto). **O roteiro da janela com a impressora real (29 verificações) estava em `/tmp` e foi apagado no reboot de 2026-12-21**; precisa ser reescrito dentro do repositório. Regra: nada de teste em `/tmp`. | roteiro da janela em `monitor/tests/` |
 | 3.6 | ~~Testar a leitura por foto com fotos reais.~~ Feito em 2026-12-21 com 3 fotos: o reconhecimento por cor falhava na L4150 real (as tintas aparecem cinza) e o magenta de uma foto escura lia 100%; corrigido na 0.3.1. Consistência entre as 3 fotos: 2,8 pontos em média, 4,2 no máximo. Pendente: exatidão contra um nível conhecido (ex.: fotografar logo depois de uma recarga até a linha superior). | foto de um tanque recém-cheio lendo ~100% |
+| 3.7 | ~~Peso da tinta pela cobertura da página.~~ Feito na 0.3.2 para o que o programa imprime (PDF/PostScript, medido com Ghostscript; cinza e preto só no K). Pendente: medir o consumo real de uma página com cobertura conhecida e comparar com o nível lido pela foto; estender a jobs de outros programas só com um filtro do CUPS (exige administrador, decisão do dono). | tanque cai o previsto após um lote de páginas medidas |
+| 3.8 | ~~Procurar contador de tinta por cor na EEPROM.~~ Feito em 2026-12-21 (dumps antes/depois de bloco ciano, magenta, amarelo, preto e ciano com metade da área): os endereços 130–131, 206–208, 212–214 e 216–217 sobem a cada página, mas misturam cores e não são proporcionais à cobertura (130–131: ciano cheio +42, metade +32, preto +14). Não há contador por tanque legível. Descartado. | — |
 
 ## 4. Impressora
 
