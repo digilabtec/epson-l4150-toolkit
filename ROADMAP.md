@@ -1,14 +1,14 @@
 # Roadmap
 
-Estado em 2026-12-16: Monitor L4150 0.3.0 publicado (`v0.3.0`, nível de tinta estimado e leitura por foto), proposta de páginas de teste aguardando o
+Estado em 2026-12-16: Monitor L4150 0.3.1 publicado (`v0.3.1`, nível de tinta estimado e leitura por foto validada em fotos reais), proposta de páginas de teste aguardando o
 OpenPrinting, cadastro do AUR fechado temporariamente.
 
 Legenda: **[dono]** precisa de ação ou decisão do dono · **[externo]** depende de terceiros.
 
 ## Próxima sessão (por ordem)
 
-1. **[dono]** Mandar uma foto real dos tanques (de frente, luz uniforme) para validar a leitura por foto (3.6).
-2. **[dono]** Informar os níveis atuais pela primeira vez (pela foto ou a olho), para a estimativa começar a contar.
+1. ~~Foto real dos tanques.~~ Recebida em 2026-12-21 e validada (ver 3.6).
+2. **[dono]** Informar os níveis atuais pela primeira vez: Status → Informar níveis → Ler de uma foto. **[dono]** Dizer qual é a "linha inferior" da janela: a barra mais baixa ou o triângulo ▼ (muda o 0% em cerca de 6 pontos).
 3. Conferir a issue OpenPrinting/libcupsfilters#467; se o mantenedor respondeu, seguir para o PR (2.2).
 4. **[dono]** Escolher o nome novo (1.1) e fazer a renomeação para 0.4.0 (1.2), depois o release no GitHub (1.3).
 5. Levar o roteiro de teste da janela para `monitor/tests/` (3.5).
@@ -49,8 +49,8 @@ backup obrigatório, aviso claro). A descrição nas lojas diz que ele não subs
 | 3.2 | ~~Estimativa de tinta.~~ Feito na 0.2.0: nível informado pelo usuário, desconto por páginas (7.500 P&B / 6.000 cor, folheto Epson) e limpezas, autocalibração e aviso abaixo de 20%. Pendente: medir o gasto real de uma limpeza (hoje 1% por tanque, valor inicial). | — |
 | 3.3 | Regra udev para `/dev/usb/lp*` da Epson no pacote, para o status pelo USB funcionar sem o grupo `lp`. | status pelo USB num usuário fora do grupo `lp` |
 | 3.4 | Tradução para inglês (necessária para AUR/Flathub fora do Brasil). | interface em inglês com `LANG=en_US` |
-| 3.5 | Testes automáticos versionados. Parcial: `monitor/tests/test_ink.py` (estimativa e foto, 6 testes). Falta levar o roteiro da janela (29 verificações, hoje em `/tmp`) para `monitor/tests/`. | roteiro da janela no repositório |
-| 3.6 | **[dono]** Testar a leitura por foto com uma foto real dos tanques e ajustar o algoritmo se precisar. | erro de até ~5 pontos contra a leitura a olho |
+| 3.5 | Testes automáticos versionados. Parcial: `monitor/tests/` tem 11 testes (estimativa, leitura por foto, tela da foto). **O roteiro da janela com a impressora real (29 verificações) estava em `/tmp` e foi apagado no reboot de 2026-12-21**; precisa ser reescrito dentro do repositório. Regra: nada de teste em `/tmp`. | roteiro da janela em `monitor/tests/` |
+| 3.6 | ~~Testar a leitura por foto com fotos reais.~~ Feito em 2026-12-21 com 3 fotos: o reconhecimento por cor falhava na L4150 real (as tintas aparecem cinza) e o magenta de uma foto escura lia 100%; corrigido na 0.3.1. Consistência entre as 3 fotos: 2,8 pontos em média, 4,2 no máximo. Pendente: exatidão contra um nível conhecido (ex.: fotografar logo depois de uma recarga até a linha superior). | foto de um tanque recém-cheio lendo ~100% |
 
 ## 4. Impressora
 
