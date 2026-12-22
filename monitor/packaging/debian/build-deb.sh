@@ -24,7 +24,7 @@ Upstream-Name: $PKG
 Source: https://github.com/digilabtec/epson-l4150-toolkit
 
 Files: *
-Copyright: 2026 Andre A. Prado <digilabtec.hd@gmail.com>
+Copyright: 2026 André A. Prado <digilabtec.hd@gmail.com>
 License: Apache-2.0
  On Debian systems the full text is in /usr/share/common-licenses/Apache-2.0.
 EOF
@@ -33,7 +33,7 @@ cat > "$ROOT/DEBIAN/control" <<EOF
 Package: $PKG
 Version: $VERSION-1
 Architecture: all
-Maintainer: Andre A. Prado <digilabtec.hd@gmail.com>
+Maintainer: André A. Prado <digilabtec.hd@gmail.com>
 Installed-Size: $SIZE
 Depends: python3 (>= 3.10), python3-pyside6.qtwidgets | python3-venv, cups-client, escputil, avahi-utils
 Recommends: ghostscript, python3-pyside6.qtsvg, qt6-translations-l10n, printer-driver-escpr, sane-utils, python3-numpy, python3-pil, git, python3-venv, libnotify-bin

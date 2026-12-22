@@ -20,8 +20,10 @@ Ordem da tríade: `l4150-docs-sync` → **`l4150-commit`** → `l4150-notion-syn
   export GIT_SSH_COMMAND="ssh -o IdentitiesOnly=yes -o IdentityAgent=none -i ~/.ssh/id_ed25519_github_personal"
   ssh -o IdentitiesOnly=yes -o IdentityAgent=none -i ~/.ssh/id_ed25519_github_personal -T git@github.com   # → Hi digilabtec!
   ```
-- **Autor** = Andre A. Prado `<digilabtec.hd@gmail.com>` (definido pelo dono), passado no próprio comando:
-  `git -c user.name="Andre A. Prado" -c user.email="digilabtec.hd@gmail.com" commit …`. A configuração global (e-mail
+- **Autor** = André A. Prado `<digilabtec.hd@gmail.com>` (definido pelo dono) (com acento desde 2026-12-22; commits
+  anteriores saíram como "Andre A. Prado" ou "André Prado" e o `.mailmap` mostra todos com o nome certo; o
+  histórico não é reescrito), passado no próprio comando:
+  `git -c user.name="André A. Prado" -c user.email="digilabtec.hd@gmail.com" commit …`. A configuração global (e-mail
   do trabalho) não é alterada.
 - **Mensagens de commit em inglês** (pedido do mantenedor do OpenPrinting, que lê este repositório).
 - `gh` tem duas contas; para issue/PR no upstream a ativa precisa ser `digilabtec` (`gh auth status`).

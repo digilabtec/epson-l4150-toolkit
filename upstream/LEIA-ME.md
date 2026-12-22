@@ -82,4 +82,4 @@ O patch muda 7 arquivos:
 - Discussão #553: esperando a resposta sobre onde alocar o Tinteiro Monitor.
 - Pergunta feita ao mantenedor: trocar o preto RGB do `bannertopdf` por `0 g` (cinza) para o banner PB sair
   sem tinta colorida em todo driver. Não foi feito, para não aumentar o escopo.
-- Responder em inglês ao que for pedido, mantendo o autor `Andre A. Prado`.
+- Responder em inglês ao que for pedido, mantendo o autor `André A. Prado`.
