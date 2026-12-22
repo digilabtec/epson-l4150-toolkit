@@ -1,30 +1,35 @@
 # Roadmap
 
-Estado em 2026-12-21: Monitor L4150 0.3.2 (peso da tinta pela cobertura das páginas que o programa imprime; leitura por foto validada em fotos reais), proposta de páginas de teste aguardando o
-OpenPrinting, cadastro do AUR fechado temporariamente.
+Estado em 2026-12-22: o programa com janela virou um projeto próprio, **Tinteiro Monitor**
+(https://github.com/digilabtec/tinteiro-monitor, 0.4.0.dev0, genérico: lê o modelo da impressora), e é lá
+que ele evolui; `monitor/` fica aqui na 0.3.2, sem funções novas. #543 mesclado no libcupsfilters; #544
+aprovado pelo revisor e com as mudanças pedidas pelo mantenedor; pergunta sobre onde alocar o Tinteiro
+Monitor aberta na discussão #553. Cadastro do AUR ainda fechado.
 
 Legenda: **[dono]** precisa de ação ou decisão do dono · **[externo]** depende de terceiros.
 
 ## Próxima sessão (por ordem)
 
-1. ~~Foto real dos tanques.~~ Recebida em 2026-12-21 e validada (ver 3.6).
-2. **[dono]** Informar os níveis atuais pela primeira vez: Status → Informar níveis → Ler de uma foto. **[dono]** Dizer qual é a "linha inferior" da janela: a barra mais baixa ou o triângulo ▼ (muda o 0% em cerca de 6 pontos).
-3. Acompanhar os PRs OpenPrinting/libcupsfilters#543 (correção do `bannertopdf`) e #544 (páginas de teste); responder ao que o mantenedor pedir, em inglês.
-4. **[dono]** Escolher o nome novo (1.1) e fazer a renomeação para 0.4.0 (1.2), depois o release no GitHub (1.3).
-5. Levar o roteiro de teste da janela para `monitor/tests/` (3.5).
-6. Ver se o cadastro do AUR reabriu (1.5).
+1. **[externo]** Esperar o Till: revisão final do #544 (README das páginas de teste enviado em 2026-12-22) e
+   resposta na discussão #553 (onde alocar o Tinteiro Monitor). Responder em inglês.
+2. **[dono]** Testar o Tinteiro Monitor neste PC (instalado: `tinteiro-monitor 0.4.0.dev0-2`) e decidir quando
+   remover o Monitor L4150 (`pacman -R l4150-monitor`).
+3. **[dono]** Informar os níveis de tinta no Tinteiro Monitor (o histórico migrado não traz níveis).
+4. Seguir o roadmap do Tinteiro Monitor no repositório dele (`docs/PROPOSAL.md`): interface em inglês com
+   tradução pt_BR, fila pelo polkit, capturas para o Flathub, release v0.4.0.
+5. Ver se o cadastro do AUR reabriu (1.5).
 
 ## 1. Distribuição do programa
 
 | # | Passo | Depende de | Aceite |
 |---|---|---|---|
-| 1.1 | **[dono]** Escolher o nome novo, sem marca registrada. "Epson", "EcoTank" e "L4150" são marcas da Seiko Epson. Opções: Ink Tank Monitor, TankJet Monitor, PrintHead Care. | — | nome registrado aqui |
-| 1.2 | Renomear programa, pacote, ícone, `.desktop`, pastas de dados (`~/.config`, `~/.local/share`) com migração dos dados antigos. Versão 0.4.0. No PKGBUILD novo: `replaces=('l4150-monitor')` e `conflicts=('l4150-monitor')`, para o pacman trocar o pacote instalado. No `.desktop`: uma só categoria principal (`Categories=Settings;HardwareSettings;Printing;Qt;`), apontado pelo `desktop-file-validate`. | 1.1 | `docs-assert` verde, selftest e pacotes testados em contêiner |
+| 1.1 | ~~Escolher o nome novo.~~ Feito em 2026-12-22: **Tinteiro Monitor** (livre no PyPI, AUR, Debian, Flathub e GitHub). Antes: escolher o nome novo, sem marca registrada. "Epson", "EcoTank" e "L4150" são marcas da Seiko Epson. Opções: Ink Tank Monitor, TankJet Monitor, PrintHead Care. | — | nome registrado aqui |
+| 1.2 | ~~Renomear.~~ Feito em 2026-12-22 no projeto novo (PR #4 do tinteiro-monitor): pacote `tinteiro_monitor`, ID `io.github.digilabtec.TinteiroMonitor`, migração dos dados do `l4150-monitor`, AppStream e man page. | 1.1 | CI verde; `.deb` instalado e iniciado no Debian 13 |
 | 1.3 | Release no GitHub com o `.deb` e o pacote do Arch. | 1.2 | arquivos baixados do release e instalados em contêiner limpo |
 | 1.4 | ~~Instalar o pacote neste PC.~~ Feito em 2026-12-16: `l4150-monitor 0.3.0-1` compilado com `makepkg` e instalado com `pacman -U`; reinkpy no ambiente do programa (`~/.local/share/l4150-monitor/venv`). Após a troca de nome, o pacote novo substitui este. | 1.3 | — |
 | 1.5 | **[dono][externo]** Criar conta no AUR quando o cadastro reabrir (aviso em aur-general e archlinux.org/news). Chave SSH: a mesma do GitHub. | AUR | `ssh aur@aur.archlinux.org` responde com o usuário |
 | 1.6 | Publicar no AUR: `.SRCINFO`, `namcap`, push. | 1.2, 1.5 | pacote visível no AUR e instalável com `yay`/`paru` |
-| 1.7 | Suporte a outras Epson: perfil por modelo (L3150, L3250, ET-2700…), detectar pelo ID IEEE 1284 e pelo SNMP. | 1.2 | ao menos um segundo modelo testado por um usuário |
+| 1.7 | ~~Suporte a outras impressoras.~~ Feito no Tinteiro Monitor: modelo lido do Device ID IEEE 1284 (USB, SNMP) e do mDNS, nível de tinta do chip quando existe, botões só para o que a impressora faz. Falta testar em outros modelos (voluntários). | — | relatório por modelo |
 | 1.8 | Flathub: manifesto, acesso ao USB justificado, metainfo, capturas. | 1.2, 1.7 | submissão aceita |
 | 1.9 | Debian/Ubuntu oficiais. | 1.7, mantenedor voluntário | pacote no Debian |
 | 1.10 | (opcional) Avisar o autor do `escp-utility` e oferecer o que ele não tem (status pela rede, proteção do USB, Wi-Fi). | — | contato feito |

@@ -109,11 +109,13 @@ A pasta [`upstream/`](upstream/) tem as páginas de teste propostas ao libcupsfi
 página padrão unificada (colorida), uma página para impressoras preto e branco e a correção do
 `bannertopdf` para linhas longas. Veja [`upstream/LEIA-ME.md`](upstream/LEIA-ME.md).
 
-## Programa gráfico: Monitor L4150
+## Programa gráfico: Tinteiro Monitor
 
-A pasta [`monitor/`](monitor/) tem um programa com janela (PySide6) que reúne todas as funções
-de manutenção e monitoramento, como o monitor de status e a aba de manutenção do driver no
-Windows, com pacotes para Arch e Debian/Ubuntu. Veja [`monitor/README.md`](monitor/README.md).
+O programa com janela começou aqui, na pasta [`monitor/`](monitor/) (Monitor L4150 0.3.2), e virou
+um projeto próprio e genérico: **[Tinteiro Monitor](https://github.com/digilabtec/tinteiro-monitor)**.
+Ele lê o modelo que a impressora informa, mostra o nível do chip quando existe e estima quando não
+existe, e oferece só o que a impressora consegue fazer. A pasta `monitor/` fica como registro da
+versão 0.3.2 e não recebe funções novas.
 
 ## Licença
 

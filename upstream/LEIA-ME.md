@@ -20,6 +20,16 @@ Issue: https://github.com/OpenPrinting/libcupsfilters/issues/467
      página PB e `test-bannertopdf-testpages.sh`.
    Os PRs saem do fork `digilabtec/libcupsfilters` (ramos `fix-bannertopdf` e `new-test-pages`).
 
+6. **2026-12-21**: #543 **mesclado** pelo Till. No #544 ele pediu para tirar o `Makefile.am` e o programa de
+   teste (testes gerados por IA para cada correção deixariam o CI impossível de manter); o PR ficou só com os
+   arquivos de dados, e o revisor Dhirenderchoudhary aprovou.
+7. **2026-12-22**: o Till pediu que a página PB seja instalada: voltaram só as 3 linhas de instalação no
+   `Makefile.am` (`make check`: 84 testes, 83 passam, 1 pulado, 0 falhas; o `make distcheck` tem as mesmas
+   44 falhas do master sem mudança). Depois ele perguntou onde está descrito como as páginas foram feitas e
+   como reproduzi-las: seção "TEST PAGES" nova no `README.md` do libcupsfilters, em commit separado.
+8. **2026-12-22**: aberta a discussão [#553](https://github.com/OpenPrinting/libcupsfilters/discussions/553)
+   perguntando se o Tinteiro Monitor faz sentido no ecossistema e onde alocá-lo. Sem resposta ainda.
+
 ## v2: o que tem em `v2-unified/`
 
 | Arquivo | Conteúdo |
@@ -67,8 +77,9 @@ O patch muda 7 arquivos:
 
 ## Em aberto
 
-- Revisão dos PRs #543 e #544: sem resposta do mantenedor em 2026-12-21. O contribuidor do PR #460
-  (Dhirenderchoudhary) disse na issue que revisa os PRs em breve.
+- #544: aprovado pelo revisor; esperando o Till avaliar o README "TEST PAGES" (enviado em 2026-12-22) e
+  mesclar.
+- Discussão #553: esperando a resposta sobre onde alocar o Tinteiro Monitor.
 - Pergunta feita ao mantenedor: trocar o preto RGB do `bannertopdf` por `0 g` (cinza) para o banner PB sair
   sem tinta colorida em todo driver. Não foi feito, para não aumentar o escopo.
 - Responder em inglês ao que for pedido, mantendo o autor `Andre A. Prado`.

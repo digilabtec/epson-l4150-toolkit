@@ -1,5 +1,10 @@
 # Monitor L4150
 
+> **Este programa continua como [Tinteiro Monitor](https://github.com/digilabtec/tinteiro-monitor)**,
+> um projeto próprio e genérico, que lê o modelo da impressora em vez de fixá-lo. Esta pasta fica na
+> versão 0.3.2 e não recebe funções novas; ao abrir o Tinteiro Monitor pela primeira vez, ele copia as
+> configurações, o histórico e os backups daqui.
+
 Programa gráfico (PySide6) de manutenção e monitoramento da **Epson L4150**, que tem o mesmo
 hardware da **Epson ET-2700**. Reúne no Linux o que o monitor de status e a aba de manutenção
 do driver oferecem no Windows, e acrescenta o contador das almofadas, a análise de qualidade
