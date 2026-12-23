@@ -131,3 +131,4 @@ O reset zera só o contador em software. As almofadas continuam recebendo tinta.
 Instale um tanque externo de descarte ou troque/lave as almofadas.
 Cada limpeza de cabeça manda mais tinta para as almofadas.
 Use por sua conta e risco.
+A Phoenix Akili project. https://www.linkedin.com/company/phoenix-akili/
